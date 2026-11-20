@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="theme-color" content="#059669">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23059669'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <title>CloudStock 相册</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -462,7 +463,7 @@ function renderGrid() {
     let badgeHtml = '';
     if (p.label === 'novo') badgeHtml += '<span class="badge new">新品</span>';
     if (p.label === 'oferta') badgeHtml += '<span class="badge sale">特价</span>';
-    if (p.label === 'promo') badgeHtml += '<span class="badge promo">促销</span>';
+    if (p.label === 'promo' || p.label === 'promocao') badgeHtml += '<span class="badge promo">促销</span>';
 
     let sizesHtml = '';
     if (p.sizes.length > 0) {
@@ -476,7 +477,7 @@ function renderGrid() {
       ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">'
       : '<div class="no-img">无图</div>';
 
-    return '<div class="card" tabindex="0" role="button" onclick="openLightbox(' + i + ')" onkeydown="if(event.key===''Enter''||event.key==='' ''){event.preventDefault();openLightbox(' + i + ')}">' +
+    return '<div class="card" tabindex="0" role="button" onclick="openLightbox(' + i + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openLightbox(' + i + ')}">' +
       '<div class="card-img">' + imgHtml +
         (badgeHtml ? '<div class="card-badge">' + badgeHtml + '</div>' : '') +
         (stockCls ? '<div class="card-stock ' + stockCls + '">' + stockTxt + '</div>' : '') +
