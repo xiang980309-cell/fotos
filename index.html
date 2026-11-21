@@ -44,10 +44,19 @@ img{max-width:100%;display:block}
 .hdr-search svg{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--txt3)}
 .hdr-right{display:flex;align-items:center;gap:.5rem;margin-left:auto}
 .count-badge{font-size:.7rem;padding:.3rem .7rem;background:var(--ac3);color:var(--ac);border-radius:20px;font-weight:600}
+.lang-btn{padding:.32rem .75rem;border:1.5px solid var(--border);border-radius:20px;background:var(--bg2);color:var(--txt2);font-size:.72rem;font-weight:600;cursor:pointer;transition:all var(--tr);white-space:nowrap}
+.lang-btn:hover{border-color:var(--ac);color:var(--ac)}
 
 /* TOOLBAR */
 .toolbar{max-width:1400px;margin:0 auto;padding:.8rem 1.2rem 0;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.cat-select{padding:.45rem 2rem .45rem .8rem;border:1.5px solid var(--border);border-radius:var(--r);background:var(--bg2);color:var(--txt2);font-size:.78rem;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238c919d' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center;transition:all var(--tr);min-width:120px}
+.cat-path{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:.15rem;font-size:.72rem;line-height:1.6;color:var(--txt3)}
+.cat-path .cp-item{cursor:pointer;color:var(--txt2);font-weight:500;max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-path .cp-item:hover{color:var(--ac)}
+.cat-path .cp-on{color:var(--ac);font-weight:600;cursor:default}
+.cat-path .cp-on:hover{color:var(--ac)}
+.cat-path .cp-sep{color:var(--txt4);margin:0 .15rem}
+.tool-row{width:100%;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.cat-select{padding:.45rem 2rem .45rem .8rem;border:1.5px solid var(--border);border-radius:var(--r);background:var(--bg2);color:var(--txt2);font-size:.78rem;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238c919d' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .6rem center;transition:all var(--tr);width:100%}
 .cat-select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac3)}
 .cat-select option{background:var(--bg2);color:var(--txt)}
 .view-toggles{display:flex;gap:.3rem;background:var(--bg3);border-radius:var(--r);padding:.25rem}
@@ -196,42 +205,67 @@ img{max-width:100%;display:block}
   .lb-img{max-height:46vh;align-self:center}
   .lb-info{padding:1.1rem;align-self:start}
 }
-/* SIDEBAR */
+/* SIDEBAR — 双层分类导航（panel+panel）+ 毛玻璃 */
 .gal-wrap{display:flex;min-height:100vh}
-.gal-sb{position:fixed;top:0;left:0;width:220px;height:100vh;background:var(--bg2,#fff);border-right:1px solid var(--border,#e5e7eb);padding:1rem 0;display:flex;flex-direction:column;z-index:120}
-.gal-sb .sbh{display:flex;align-items:center;gap:.5rem;padding:0 1rem 1rem;border-bottom:1px solid var(--border,#e5e7eb);margin-bottom:.5rem}
-.gal-sb .sbh i{width:30px;height:30px;background:var(--ac,#6366f1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-style:normal}
-.gal-sb .sbh b{font-size:1rem;font-style:normal}.gal-sb .sbh b span{color:var(--ac,#6366f1)}
-.gal-nav{flex:1;overflow-y:auto;padding:.25rem .55rem}
+.sov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:115}
+.sov.show{display:block}
+.gal-sb{position:fixed;top:0;left:0;width:340px;height:100vh;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-right:2px solid rgba(255,255,255,.92);box-shadow:6px 0 28px rgba(31,41,55,.10);padding:1rem 0;display:flex;flex-direction:column;z-index:120;transition:transform .3s ease}
+.gal-sb .sbh{display:flex;align-items:center;gap:.5rem;padding:0 1rem 1rem;border-bottom:1px solid rgba(255,255,255,.85);margin-bottom:.5rem}
+.gal-sb .sbh i{width:30px;height:30px;background:var(--ac,#059669);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-style:normal}
+.gal-sb .sbh b{font-size:1rem;font-style:normal}.gal-sb .sbh b span{color:var(--ac,#059669)}
+.gal-nav{padding:.25rem .55rem}
 .gal-nl{font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3,#8b90a0);padding:.85rem .65rem .35rem}
-.gal-ni{display:flex;align-items:center;gap:.5rem;padding:.52rem .65rem;border-radius:10px;cursor:pointer;color:var(--txt2,#5a5f6e);font-size:.84rem;font-weight:500;transition:background .15s}
-.gal-ni:hover{background:var(--bg3,#f0f1f5)}
-.gal-ni.on{background:var(--ac,#6366f1);color:#fff}
-.gal-main{flex:1;margin-left:220px;min-width:0}
-@media(max-width:900px){.gal-sb{transform:translateX(-100%);transition:transform .2s}.gal-sb.open{transform:none}.gal-main{margin-left:0}}
+.gal-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.15rem .65rem .85rem}
+.gal-chip{padding:.32rem .75rem;border-radius:999px;font-size:.74rem;font-weight:500;cursor:pointer;color:var(--txt2,#5a5f6e);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);transition:all .15s;white-space:nowrap}
+.gal-chip:hover{background:rgba(255,255,255,.85)}
+.gal-chip.on{background:var(--ac,#059669);color:#fff;border-color:var(--ac,#059669)}
+.gal-panels{flex:1;min-height:0;display:flex;padding:.25rem .55rem .85rem}
+.gal-p1,.gal-p2{display:flex;flex-direction:column;min-width:0;overflow-y:auto;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.85);border-radius:12px;padding-bottom:.45rem}
+.gal-p1{flex:0 0 45%;margin-right:.45rem}
+.gal-p2{flex:1}
+.gal-ph{font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3,#8b90a0);padding:.55rem .65rem .35rem}
+.gal-pi{margin:0 .35rem .25rem;padding:.45rem .6rem;border-radius:9px;cursor:pointer;color:var(--txt2,#5a5f6e);font-size:.78rem;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:background .15s}
+.gal-pi:hover{background:rgba(255,255,255,.65)}
+.gal-pi.on{background:var(--ac,#059669);color:#fff}
+.gal-pi.muted{color:var(--txt3,#8b90a0);cursor:default}
+.gal-pi.muted:hover{background:none}
+.gal-main{flex:1;margin-left:340px;min-width:0}
+.bm{display:none;background:none;border:none;color:var(--txt2,#5a5f6e);cursor:pointer;padding:.15rem;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0}
+.bm svg{width:24px;height:24px}
+@media(max-width:992px){.gal-sb{transform:translateX(-100%);width:100vw}.gal-sb.open{transform:translateX(0)}.gal-main{margin-left:0}.bm{display:flex;padding:.55rem}.gal-p1,.gal-p2{flex:1 1 50%}}
 
 </style>
 </head>
 <body>
 <div class="gal-wrap">
+<div class="sov" id="sov" onclick="togSB()"></div>
 <aside class="gal-sb" id="galSidebar">
   <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b></div>
-  <nav class="gal-nav" id="galNav"></nav>
+  <nav class="gal-nav">
+    <div class="gal-nl" data-i18n="tags">商品标签</div>
+    <div class="gal-chips" id="galNav"></div>
+  </nav>
+  <div class="gal-panels">
+    <div class="gal-p1" id="galP1"></div>
+    <div class="gal-p2" id="galP2"></div>
+  </div>
 </aside>
 <div class="gal-main">
 
 <!-- HEADER -->
 <header class="hdr">
   <div class="hdr-inner">
+    <button type="button" class="bm" onclick="togSB()" title="导航菜单" aria-label="导航菜单" data-i18n-title="navMenu"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
     <div class="logo">
       <div class="logo-icon">C</div>
       <div class="logo-text">Cloud<span>Stock</span></div>
     </div>
     <div class="hdr-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      <input type="text" id="searchInput" placeholder="搜索商品名称、品牌..." aria-label="搜索商品">
+      <input type="text" id="searchInput" placeholder="搜索商品名称、品牌..." aria-label="搜索商品" data-i18n-ph="searchPh">
     </div>
     <div class="hdr-right">
+      <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">PT</button>
       <span class="count-badge" id="prodCount">0 件商品</span>
     </div>
   </div>
@@ -239,18 +273,26 @@ img{max-width:100%;display:block}
 
 <!-- TOOLBAR -->
 <div class="toolbar">
+  <div class="cat-path" id="catPath"></div>
   <select class="cat-select" id="catSelect">
     <option value="all">全部分类</option>
   </select>
-  <select class="size-filter" id="sizeFilter">
-    <option value="">全部尺码</option>
-  </select>
-  <div class="view-toggles">
-    <div class="view-btn on" id="gridBtn" title="网格视图" onclick="setView('grid')">
+  <div class="tool-row">
+    <select class="size-filter" id="sizeFilter">
+      <option value="">全部尺码</option>
+    </select>
+    <select class="size-filter" id="stockFilter">
+      <option value="" data-i18n="stockAll">全部</option>
+      <option value="in" data-i18n="stockIn">有货</option>
+      <option value="out" data-i18n="stockOut">售罄</option>
+    </select>
+    <div class="view-toggles">
+    <div class="view-btn on" id="gridBtn" title="网格视图" data-i18n-title="gridView" onclick="setView('grid')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
     </div>
-    <div class="view-btn" id="listBtn" title="列表视图" onclick="setView('list')">
+    <div class="view-btn" id="listBtn" title="列表视图" data-i18n-title="listView" onclick="setView('list')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    </div>
     </div>
   </div>
 </div>
@@ -258,14 +300,14 @@ img{max-width:100%;display:block}
 <!-- MAIN -->
 <main class="main">
   <div class="greeting" id="greeting">
-    <h1>产品相册</h1>
-    <p>快速浏览我们的商品，查看各尺码库存</p>
+    <h1 data-i18n="h1">产品相册</h1>
+    <p data-i18n="sub">快速浏览我们的商品，查看各尺码库存</p>
   </div>
-  <div id="loading" class="loading"><div class="spinner"></div>加载中...</div>
+  <div id="loading" class="loading"><div class="spinner"></div><span data-i18n="loading">加载中...</span></div>
   <div class="grid" id="productGrid" style="display:none"></div>
   <div id="emptyState" class="empty" style="display:none">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><circle cx="8" cy="8" r="2"/><path d="M22 16l-5-5-4 4-2-2-6 6"/></svg>
-    <p>暂无商品</p>
+    <p data-i18n="empty">暂无商品</p>
   </div>
 </main>
 
@@ -299,6 +341,60 @@ let currentView = 'grid';
 let filtered = [];
 let lbIndex = 0;
 let lbImages = [];
+let curL1 = 'all'; // 双层导航：左侧一级分类选中项
+let currentStock = ''; // ''全部 | in 有货 | out 售罄
+
+// ==================== I18N（中文 / 葡语） ====================
+const T = {
+  zh: {
+    title: 'CloudStock 相册', navMenu: '导航菜单', searchPh: '搜索商品名称、品牌...',
+    items: '{n} 件商品', allCats: '全部分类', allSizes: '全部尺码',
+    stockAll: '全部', stockIn: '有货', stockOut: '售罄',
+    gridView: '网格视图', listView: '列表视图',
+    h1: '产品相册', sub: '快速浏览我们的商品，查看各尺码库存',
+    loading: '加载中...', loadFail: '加载失败，请刷新重试', empty: '暂无商品',
+    out: '缺货', only: '仅剩 {n}', stock: '库存 {n}', stockColon: '库存: {n}',
+    badgeNew: '新品', badgeSale: '特价', badgePromo: '促销', noImg: '无图',
+    tags: '商品标签', tagAll: '全部商品', l1: '一级分类', l2: '二级分类',
+    all: '全部', pickL1: '请先选择左侧一级分类', noL2: '该分类无二级分类',
+    langBtn: 'PT'
+  },
+  pt: {
+    title: 'CloudStock Galeria', navMenu: 'Menu', searchPh: 'Buscar por nome ou marca...',
+    items: '{n} itens', allCats: 'Todas as categorias', allSizes: 'Todos os tamanhos',
+    stockAll: 'Todos', stockIn: 'Em estoque', stockOut: 'Esgotado',
+    gridView: 'Ver em grade', listView: 'Ver em lista',
+    h1: 'Galeria de Produtos', sub: 'Navegue pelos produtos e veja o estoque por tamanho',
+    loading: 'Carregando...', loadFail: 'Falha ao carregar, tente novamente', empty: 'Nenhum produto',
+    out: 'Esgotado', only: 'Restam {n}', stock: 'Estoque {n}', stockColon: 'Estoque: {n}',
+    badgeNew: 'Novo', badgeSale: 'Oferta', badgePromo: 'Promoção', noImg: 'Sem imagem',
+    tags: 'Etiquetas', tagAll: 'Todos', l1: 'Categorias', l2: 'Subcategorias',
+    all: 'Todas', pickL1: 'Selecione uma categoria à esquerda', noL2: 'Sem subcategorias',
+    langBtn: '中'
+  }
+};
+let LANG = localStorage.getItem('galLang') === 'pt' ? 'pt' : 'zh';
+function t(k) { return (T[LANG] && T[LANG][k]) || T.zh[k] || k; }
+function tN(k, n) { return t(k).replace('{n}', n); }
+function toggleLang() {
+  LANG = LANG === 'zh' ? 'pt' : 'zh';
+  localStorage.setItem('galLang', LANG);
+  applyLang();
+}
+function applyLang() {
+  document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'zh-CN';
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  document.querySelectorAll('[data-i18n-title]').forEach(el => {
+    el.title = t(el.getAttribute('data-i18n-title'));
+    if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', t(el.getAttribute('data-i18n-title')));
+  });
+  const lb = document.getElementById('langBtn');
+  if (lb) lb.textContent = t('langBtn');
+  renderCatPath(); renderCatPills(); renderCatPanels(); renderSizeFilter(); applyFilters();
+  if (document.getElementById('lightbox').classList.contains('show') && filtered[lbIndex]) openLightbox(lbIndex);
+}
 
 // ==================== LOAD DATA ====================
 async function fetchPaged(build) {
@@ -350,42 +446,120 @@ async function loadData() {
     Store.allSizes = [...sizeSet].sort();
 
     renderCatPills();
+    renderCatPanels();
     renderSizeFilter();
     applyFilters();
 
   } catch(e) {
     console.error('Load failed:', e);
-    document.getElementById('loading').innerHTML = '<p style="color:var(--red)">加载失败，请刷新重试</p>';
+    document.getElementById('loading').innerHTML = '<p style="color:var(--red)">' + t('loadFail') + '</p>';
   }
 }
 
-// ==================== RENDER CATEGORY SELECT ====================
+// ==================== 分类路径（面包屑，位于选择框上方） ====================
+function renderCatPath() {
+  const el = document.getElementById('catPath');
+  if (!el) return;
+  const chain = currentCat !== 'all' ? catChainOf(currentCat) : [];
+  let h = '<span class="cp-item' + (chain.length ? '' : ' cp-on') + '" onclick="selectCat(\'all\')">' + esc(t('allCats')) + '</span>';
+  chain.forEach((c, i) => {
+    const last = i === chain.length - 1;
+    h += '<span class="cp-sep">›</span>';
+    h += '<span class="cp-item' + (last ? ' cp-on' : '') + '" onclick="selectCat(' + c.id + ')">' + esc(c.name) + '</span>';
+  });
+  el.innerHTML = h;
+}
+
+// ==================== RENDER CATEGORY SELECT（每页只列一层，不展开次级） ====================
 function renderCatPills() {
   const el = document.getElementById('catSelect');
-  let html = '<option value="all">全部分类</option>';
-
-  function renderCatOptions(cats, depth) {
-    cats.forEach(c => {
-      const prefix = depth > 0 ? '\u00A0'.repeat(depth * 4) + '└ ' : '';
-      html += '<option value="' + c.id + '"' + (currentCat == c.id ? ' selected' : '') + '>' +
-        prefix + (c.icon ? c.icon + ' ' : '') + esc(c.name) + '</option>';
-      // Children
-      const children = Store.categories.filter(x => x.parent_id === c.id && x.visible);
-      if (children.length > 0) renderCatOptions(children, depth + 1);
-    });
-  }
-
-  const roots = Store.categories.filter(c => !c.parent_id && c.visible);
-  renderCatOptions(roots, 0);
-
+  const chain = currentCat !== 'all' ? catChainOf(currentCat) : [];
+  const node = chain.length ? chain[chain.length - 1] : null;
+  // 当前页下的分类 = 当前节点的直接子级（不显示子级的次级）
+  const kids = node ? catChildren(node.id) : Store.categories.filter(c => !c.parent_id && c.visible);
+  // 首项 = 当前节点本身（筛选整棵子树），其余 = 下一层分类
+  const nodeLabel = node ? ((node.icon ? node.icon + ' ' : '') + esc(node.name)) : esc(t('allCats'));
+  let html = '<option value="' + (node ? node.id : 'all') + '">' + nodeLabel + '</option>';
+  kids.forEach(c => {
+    html += '<option value="' + c.id + '">' + (c.icon ? c.icon + ' ' : '') + esc(c.name) + '</option>';
+  });
   el.innerHTML = html;
+  el.value = String(node ? node.id : 'all');
   el.onchange = function() { selectCat(this.value); };
+}
+
+// ==================== 双层分类导航（panel+panel） ====================
+function catChildren(pid) {
+  return Store.categories.filter(c => (c.parent_id || null) === (pid || null) && c.visible);
+}
+function catSubtreeIds(id) {
+  const out = [Number(id)];
+  for (let i = 0; i < out.length; i++) {
+    catChildren(out[i]).forEach(c => { if (!out.includes(c.id)) out.push(c.id); });
+  }
+  return out;
+}
+function catChainOf(id) {
+  const chain = [];
+  let cur = Store.categories.find(c => Number(c.id) === Number(id));
+  let guard = 0;
+  while (cur && guard++ < 20) {
+    chain.unshift(cur);
+    cur = cur.parent_id ? Store.categories.find(c => Number(c.id) === Number(cur.parent_id)) : null;
+  }
+  return chain;
+}
+
+function renderCatPanels() {
+  const p1 = document.getElementById('galP1');
+  const p2 = document.getElementById('galP2');
+  if (!p1 || !p2) return;
+
+  const chain = currentCat !== 'all' ? catChainOf(currentCat) : [];
+  const selRoot = chain.length ? chain[0].id : null;
+  const selL2 = chain.length >= 2 ? chain[1].id : null;
+  if (chain.length) curL1 = String(chain[0].id);
+
+  // 左面板：一级分类
+  let h1 = '<div class="gal-ph">' + t('l1') + '</div>';
+  h1 += '<div class="gal-pi' + (currentCat === 'all' ? ' on' : '') + '" onclick="pickL1(\'all\')">' + t('all') + '</div>';
+  Store.categories.filter(c => !c.parent_id && c.visible).forEach(c => {
+    h1 += '<div class="gal-pi' + (selRoot === c.id ? ' on' : '') + '" onclick="pickL1(' + c.id + ')" title="' + esc(c.name).replace(/"/g, '&quot;') + '">' +
+      (c.icon ? c.icon + ' ' : '') + esc(c.name) + '</div>';
+  });
+  p1.innerHTML = h1;
+
+  // 右面板：二级分类（当前一级分类的子级）
+  let h2 = '<div class="gal-ph">' + t('l2') + '</div>';
+  if (curL1 === 'all') {
+    h2 += '<div class="gal-pi muted">' + t('pickL1') + '</div>';
+  } else {
+    const kids = catChildren(Number(curL1));
+    h2 += '<div class="gal-pi' + (selL2 ? '' : ' on') + '" onclick="pickL2(' + Number(curL1) + ')">' + t('all') + '</div>';
+    kids.forEach(c => {
+      h2 += '<div class="gal-pi' + (selL2 === c.id ? ' on' : '') + '" onclick="pickL2(' + c.id + ')" title="' + esc(c.name).replace(/"/g, '&quot;') + '">' + esc(c.name) + '</div>';
+    });
+    if (!kids.length) h2 += '<div class="gal-pi muted">' + t('noL2') + '</div>';
+  }
+  p2.innerHTML = h2;
+}
+
+// 选一级分类：右面板切换子级，过滤落到该子树（保持侧栏展开以便继续选二级）
+function pickL1(id) {
+  if (id === 'all') { curL1 = 'all'; selectCat('all'); return; }
+  curL1 = String(id);
+  selectCat(id);
+}
+// 选二级分类（或一级的"全部"）：最终筛选，移动端自动收起侧栏（与仓库端一致）
+function pickL2(id) {
+  selectCat(id);
+  closeSB();
 }
 
 // ==================== RENDER SIZE FILTER ====================
 function renderSizeFilter() {
   const el = document.getElementById('sizeFilter');
-  let html = '<option value="">全部尺码</option>';
+  let html = '<option value="">' + t('allSizes') + '</option>';
   Store.allSizes.forEach(s => {
     html += '<option value="' + esc(s) + '"' + (currentSize === s ? ' selected' : '') + '>' + esc(s) + '</option>';
   });
@@ -396,9 +570,19 @@ function renderSizeFilter() {
 function applyFilters() {
   let prods = Store.products.slice();
 
-  // Category filter
+  // Category filter（按子树匹配：商品挂最深层分类，选上层也应命中）
   if (currentCat !== 'all') {
-    prods = prods.filter(p => p.catIds.includes(Number(currentCat)));
+    const ids = catSubtreeIds(currentCat);
+    prods = prods.filter(p => p.catIds.some(cid => ids.includes(Number(cid))));
+  }
+  // 库存筛选（全部 / 有货 / 售罄）
+  if (currentStock) {
+    prods = prods.filter(p => {
+      const ts = p.sizes.length > 0
+        ? p.sizes.reduce((sum, s) => sum + (Number(p.sizeStock[s]) || 0), 0)
+        : p.stock;
+      return currentStock === 'in' ? ts > 0 : ts <= 0;
+    });
   }
   if (galLabel) {
     prods = prods.filter(p => {
@@ -438,6 +622,7 @@ function renderGrid() {
   const load = document.getElementById('loading');
   const empty = document.getElementById('emptyState');
 
+  document.getElementById('prodCount').textContent = tN('items', filtered.length);
   load.style.display = 'none';
 
   if (filtered.length === 0) {
@@ -449,21 +634,19 @@ function renderGrid() {
   empty.style.display = 'none';
   grid.style.display = '';
 
-  document.getElementById('prodCount').textContent = filtered.length + ' 件商品';
-
   grid.innerHTML = filtered.map((p, i) => {
     const totalStock = p.sizes.length > 0
       ? p.sizes.reduce((sum, s) => sum + (Number(p.sizeStock[s]) || 0), 0)
       : p.stock;
 
     let stockCls = '', stockTxt = '';
-    if (totalStock <= 0) { stockCls = 'out'; stockTxt = '缺货'; }
-    else if (totalStock <= 5) { stockCls = 'low'; stockTxt = '仅剩 ' + totalStock; }
+    if (totalStock <= 0) { stockCls = 'out'; stockTxt = t('out'); }
+    else if (totalStock <= 5) { stockCls = 'low'; stockTxt = tN('only', totalStock); }
 
     let badgeHtml = '';
-    if (p.label === 'novo') badgeHtml += '<span class="badge new">新品</span>';
-    if (p.label === 'oferta') badgeHtml += '<span class="badge sale">特价</span>';
-    if (p.label === 'promo' || p.label === 'promocao') badgeHtml += '<span class="badge promo">促销</span>';
+    if (p.label === 'novo') badgeHtml += '<span class="badge new">' + t('badgeNew') + '</span>';
+    if (p.label === 'oferta') badgeHtml += '<span class="badge sale">' + t('badgeSale') + '</span>';
+    if (p.label === 'promo' || p.label === 'promocao') badgeHtml += '<span class="badge promo">' + t('badgePromo') + '</span>';
 
     let sizesHtml = '';
     if (p.sizes.length > 0) {
@@ -475,7 +658,7 @@ function renderGrid() {
 
     const imgHtml = p.img
       ? '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">'
-      : '<div class="no-img">无图</div>';
+      : '<div class="no-img">' + t('noImg') + '</div>';
 
     return '<div class="card" tabindex="0" role="button" onclick="openLightbox(' + i + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openLightbox(' + i + ')}">' +
       '<div class="card-img">' + imgHtml +
@@ -504,13 +687,31 @@ function setView(v) {
 // ==================== CATEGORY SELECT ====================
 function selectCat(id) {
   currentCat = String(id);
-  document.getElementById('catSelect').value = currentCat;
+  renderCatPath();
+  renderCatPills();
+  renderCatPanels();
   applyFilters();
+}
+
+// ==================== SIDEBAR 开合（与仓库端 togSB 同步） ====================
+function togSB() {
+  document.getElementById('galSidebar').classList.toggle('open');
+  document.getElementById('sov').classList.toggle('show');
+}
+function closeSB() {
+  document.getElementById('galSidebar').classList.remove('open');
+  document.getElementById('sov').classList.remove('show');
 }
 
 // ==================== SIZE FILTER ====================
 document.getElementById('sizeFilter').addEventListener('change', function() {
   currentSize = this.value;
+  applyFilters();
+});
+
+// ==================== STOCK FILTER（全部/有货/售罄） ====================
+document.getElementById('stockFilter').addEventListener('change', function() {
+  currentStock = this.value;
   applyFilters();
 });
 
@@ -537,7 +738,7 @@ function openLightbox(idx) {
   document.getElementById('lbPrice').textContent = 'R$ ' + p.price.toFixed(2);
   document.getElementById('lbSku').textContent = p.sku ? 'SKU: ' + p.sku : '';
   var lbStockCls = p.stock <= 0 ? 'out' : p.stock <= 5 ? 'low' : 'ok';
-  document.getElementById('lbStock').innerHTML = '<span class="lb-badge ' + lbStockCls + '">' + (p.stock <= 0 ? '缺货' : p.stock <= 5 ? '仅剩 ' + p.stock : '库存 ' + p.stock) + '</span>';
+  document.getElementById('lbStock').innerHTML = '<span class="lb-badge ' + lbStockCls + '">' + (p.stock <= 0 ? t('out') : p.stock <= 5 ? tN('only', p.stock) : tN('stock', p.stock)) + '</span>';
 
   // Sizes
   const sizesEl = document.getElementById('lbSizes');
@@ -548,7 +749,7 @@ function openLightbox(idx) {
         esc(String(s)) + (stock > 0 ? ' (' + stock + ')' : '') + '</span>';
     }).join('');
   } else {
-    sizesEl.innerHTML = '<span class="size-tag">库存: ' + p.stock + '</span>';
+    sizesEl.innerHTML = '<span class="size-tag">' + tN('stockColon', p.stock) + '</span>';
   }
 
   // Thumbnails
@@ -556,7 +757,7 @@ function openLightbox(idx) {
   if (lbImages.length > 1) {
     thumbsEl.innerHTML = lbImages.map((img, i) =>
       '<div class="lb-thumb ' + (i === 0 ? 'on' : '') + '" onclick="lbShowImg(' + i + ')">' +
-        (img ? '<img src="' + esc(img) + '">' : '<span>无图</span>') +
+        (img ? '<img src="' + esc(img) + '">' : '<span>' + t('noImg') + '</span>') +
       '</div>'
     ).join('');
     thumbsEl.style.display = '';
@@ -609,26 +810,26 @@ function setGalLabel(lab) {
   galLabel = lab || '';
   buildGalNav();
   applyFilters();
+  closeSB();
 }
 
 function buildGalNav() {
   const el = document.getElementById('galNav');
   if (!el) return;
   const items = [
-    { k: '', n: '全部商品' },
+    { k: '', n: t('tagAll') },
     { k: 'novo', n: 'Novo' },
     { k: 'normal', n: 'Normal' },
     { k: 'oferta', n: 'Oferta' },
     { k: 'promocao', n: 'Promoção' }
   ];
-  let h = '<div class="gal-nl">商品标签</div>';
-  items.forEach(it => {
-    h += '<div class="gal-ni' + (galLabel === it.k ? ' on' : '') + '" onclick="setGalLabel(\'' + it.k + '\')">' + it.n + '</div>';
-  });
-  el.innerHTML = h;
+  el.innerHTML = items.map(it =>
+    '<div class="gal-chip' + (galLabel === it.k ? ' on' : '') + '" onclick="setGalLabel(\'' + it.k + '\')">' + it.n + '</div>'
+  ).join('');
 }
 
 buildGalNav();
+applyLang();
 loadData();
 </script>
 </div></div>
