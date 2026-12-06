@@ -320,7 +320,7 @@ img{max-width:100%;display:block}
   <div class="lb-thumbs" id="lbThumbs"></div>
   <div class="lb-info">
     <h2 id="lbName"></h2><div class="lb-sku" id="lbSku"></div>
-    <div class="price" id="lbPrice"></div><div class="lb-stock" id="lbStock"></div>
+    <div class="lb-stock" id="lbStock"></div>
     <div class="lb-sizes" id="lbSizes"></div>
   </div>
 </div>
@@ -648,12 +648,12 @@ function renderGrid() {
     if (p.label === 'oferta') badgeHtml += '<span class="badge sale">' + t('badgeSale') + '</span>';
     if (p.label === 'promo' || p.label === 'promocao') badgeHtml += '<span class="badge promo">' + t('badgePromo') + '</span>';
 
+    // 尺码信息：仅显示仍有库存的尺码，放在商品名称下方；不显示价格
     let sizesHtml = '';
-    if (p.sizes.length > 0) {
-      sizesHtml = '<div class="sizes">' + p.sizes.map(s => {
-        const stock = Number(p.sizeStock[s]) || 0;
-        return '<span class="size-tag ' + (stock > 0 ? 'has' : 'none') + '">' + esc(String(s)) + '</span>';
-      }).join('') + '</div>';
+    const inSizes = p.sizes.filter(s => (Number(p.sizeStock[s]) || 0) > 0);
+    if (inSizes.length > 0) {
+      sizesHtml = '<div class="sizes">' + inSizes.map(s =>
+        '<span class="size-tag has">' + esc(String(s)) + '</span>').join('') + '</div>';
     }
 
     const imgHtml = p.img
@@ -667,10 +667,10 @@ function renderGrid() {
       '</div>' +
       '<div class="card-body">' +
         '<div>' +
-          '<div class="card-name">' + esc(p.name) + '</div><div class="card-sku">' + esc(p.sku || '') + '</div>' +
-          '<div class="card-price">R$ ' + p.price.toFixed(2) + '</div>' +
+          '<div class="card-name">' + esc(p.name) + '</div>' +
+          sizesHtml +
+          '<div class="card-sku">' + esc(p.sku || '') + '</div>' +
         '</div>' +
-        sizesHtml +
       '</div>' +
     '</div>';
   }).join('');
@@ -735,21 +735,24 @@ function openLightbox(idx) {
 
   const lb = document.getElementById('lightbox');
   document.getElementById('lbName').textContent = p.name;
-  document.getElementById('lbPrice').textContent = 'R$ ' + p.price.toFixed(2);
   document.getElementById('lbSku').textContent = p.sku ? 'SKU: ' + p.sku : '';
-  var lbStockCls = p.stock <= 0 ? 'out' : p.stock <= 5 ? 'low' : 'ok';
-  document.getElementById('lbStock').innerHTML = '<span class="lb-badge ' + lbStockCls + '">' + (p.stock <= 0 ? t('out') : p.stock <= 5 ? tN('only', p.stock) : tN('stock', p.stock)) + '</span>';
+  // 详情不显示具体库存数量（尺码与总库存均不带数字），仅售罄时提示缺货
+  const lbTotal = p.sizes.length > 0
+    ? p.sizes.reduce((sum, s) => sum + (Number(p.sizeStock[s]) || 0), 0)
+    : p.stock;
+  document.getElementById('lbStock').innerHTML = lbTotal <= 0
+    ? '<span class="lb-badge out">' + t('out') + '</span>'
+    : '';
 
-  // Sizes
+  // Sizes（仅显示仍有库存的尺码，不显示各尺码库存数量）
   const sizesEl = document.getElementById('lbSizes');
-  if (p.sizes.length > 0) {
-    sizesEl.innerHTML = p.sizes.map(s => {
-      const stock = Number(p.sizeStock[s]) || 0;
-      return '<span class="size-tag ' + (stock > 0 ? 'has' : 'none') + '">' +
-        esc(String(s)) + (stock > 0 ? ' (' + stock + ')' : '') + '</span>';
-    }).join('');
+  const inSizes = p.sizes.filter(s => (Number(p.sizeStock[s]) || 0) > 0);
+  if (inSizes.length > 0) {
+    sizesEl.innerHTML = inSizes.map(s => '<span class="size-tag has">' + esc(String(s)) + '</span>').join('');
+  } else if (p.sizes.length > 0) {
+    sizesEl.innerHTML = '<span class="size-tag">' + t('out') + '</span>';
   } else {
-    sizesEl.innerHTML = '<span class="size-tag">' + tN('stockColon', p.stock) + '</span>';
+    sizesEl.innerHTML = '';
   }
 
   // Thumbnails
