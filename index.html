@@ -111,7 +111,9 @@ img{max-width:100%;display:block}
 .lightbox.show{display:flex}
 .lb-close{position:absolute;top:1rem;right:1rem;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.4rem;z-index:201;transition:all var(--tr)}
 .lb-close:hover{background:rgba(255,255,255,.2)}
-.lb-img{max-width:90vw;max-height:75vh;border-radius:var(--r2);object-fit:contain}
+.lb-stage{position:relative;cursor:pointer;max-width:90vw;max-height:75vh;display:flex;align-items:center;justify-content:center}
+.lb-img{max-width:90vw;max-height:75vh;border-radius:var(--r2);object-fit:contain;user-select:none;-webkit-user-select:none}
+.lb-count{position:absolute;bottom:.55rem;left:50%;transform:translateX(-50%);padding:.22rem .85rem;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.04em;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;font-variant-numeric:tabular-nums}
 .lb-info{color:#fff;text-align:center;padding:1rem;max-width:600px}
 .lb-info h2{font-size:1.2rem;font-weight:700;margin-bottom:.3rem}
 .lb-info .price{font-size:1.1rem;font-weight:700;color:#7ba3ff;margin-bottom:.5rem}
@@ -185,7 +187,8 @@ img{max-width:100%;display:block}
 /* === PHASE 5: DETAIL LIGHTBOX === */
 .lightbox{background:rgba(8,10,14,.94)}
 .lightbox.show{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"img info" "thumbs info";align-content:center;column-gap:2.2rem;padding:3rem 5rem}
-.lb-img{grid-area:img;justify-self:center;align-self:end;max-width:100%;max-height:64vh;border-radius:var(--r2);object-fit:contain;background:rgba(255,255,255,.03)}
+.lb-stage{grid-area:img;justify-self:center;align-self:end;max-width:100%;max-height:64vh}
+.lb-img{max-width:100%;max-height:64vh;border-radius:var(--r2);object-fit:contain;background:rgba(255,255,255,.03)}
 .lb-thumbs{grid-area:thumbs;align-self:start;justify-content:center;padding:.9rem 0 0;max-width:100%}
 .lb-info{grid-area:info;align-self:center;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:var(--rl);padding:1.6rem 1.7rem;max-width:none}
 .lb-info h2{font-size:1.35rem;font-weight:700;line-height:1.35;margin-bottom:.55rem}
@@ -202,7 +205,8 @@ img{max-width:100%;display:block}
 .lb-nav,.lb-close{background:rgba(255,255,255,.08);backdrop-filter:blur(6px)}
 @media(max-width:820px){
   .lightbox.show{grid-template-columns:1fr;grid-template-areas:"img" "thumbs" "info";padding:1rem;overflow-y:auto;align-content:start;row-gap:.7rem}
-  .lb-img{max-height:46vh;align-self:center}
+  .lb-stage{max-height:46vh;align-self:center}
+  .lb-img{max-height:46vh}
   .lb-info{padding:1.1rem;align-self:start}
 }
 /* SIDEBAR — 双层分类导航（panel+panel）+ 毛玻璃 */
@@ -316,7 +320,10 @@ img{max-width:100%;display:block}
   <div class="lb-close" onclick="closeLightbox()">✕</div>
   <div class="lb-nav lb-prev" onclick="lbNav(-1)">◀</div>
   <div class="lb-nav lb-next" onclick="lbNav(1)">▶</div>
-  <img class="lb-img" id="lbImg" src="" alt="">
+  <div class="lb-stage" onclick="lbStageClick(event)">
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <div class="lb-count" id="lbCount"></div>
+  </div>
   <div class="lb-thumbs" id="lbThumbs"></div>
   <div class="lb-info">
     <h2 id="lbName"></h2><div class="lb-sku" id="lbSku"></div>
@@ -768,7 +775,7 @@ function openLightbox(idx) {
     thumbsEl.style.display = 'none';
   }
 
-  document.getElementById('lbImg').src = lbImages[0] || '';
+  lbShowImg(0);
   lb.classList.add('show');
   document.body.style.overflow = 'hidden';
 }
@@ -778,6 +785,14 @@ function lbShowImg(i) {
   document.getElementById('lbImg').src = lbImages[i] || '';
   document.querySelectorAll('.lb-thumb').forEach((el, j) => el.classList.toggle('on', j === i));
   lbImages._current = i;
+  document.getElementById('lbCount').textContent = (i + 1) + ' / ' + lbImages.length;
+}
+
+// 点击图片左半/右半切换上一张/下一张
+function lbStageClick(e) {
+  if (lbImages.length <= 1) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  lbNav(e.clientX - r.left < r.width / 2 ? -1 : 1);
 }
 
 function lbNav(dir) {
