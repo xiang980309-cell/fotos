@@ -217,6 +217,9 @@ img{max-width:100%;display:block}
 .gal-sb .sbh{display:flex;align-items:center;gap:.5rem;padding:0 1rem 1rem;border-bottom:1px solid rgba(255,255,255,.85);margin-bottom:.5rem}
 .gal-sb .sbh i{width:30px;height:30px;background:var(--ac,#059669);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-style:normal}
 .gal-sb .sbh b{font-size:1rem;font-style:normal}.gal-sb .sbh b span{color:var(--ac,#059669)}
+.sb-collapse{margin-left:auto;background:none;border:none;color:var(--txt2,#5a5f6e);cursor:pointer;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:10px;flex-shrink:0;transition:all .2s}
+.sb-collapse:hover{color:var(--txt,#1a1d26);background:rgba(255,255,255,.85)}
+.sb-collapse svg{width:20px;height:20px}
 .gal-nav{padding:.25rem .55rem}
 .gal-nl{font-size:.62rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--txt3,#8b90a0);padding:.85rem .65rem .35rem}
 .gal-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.15rem .65rem .85rem}
@@ -237,6 +240,8 @@ img{max-width:100%;display:block}
 .bm{display:none;background:none;border:none;color:var(--txt2,#5a5f6e);cursor:pointer;padding:.15rem;align-items:center;justify-content:center;border-radius:8px;flex-shrink:0}
 .bm svg{width:24px;height:24px}
 @media(max-width:992px){.gal-sb{transform:translateX(-100%);width:100vw}.gal-sb.open{transform:translateX(0)}.gal-main{margin-left:0}.bm{display:flex;padding:.55rem}.gal-p1,.gal-p2{flex:1 1 50%}}
+/* 侧栏收起（仅桌面生效；手机端收起按钮=关闭抽屉，与商城端一致） */
+@media(min-width:993px){.gal-wrap.sb-collapsed .gal-sb{transform:translateX(-100%)}.gal-wrap.sb-collapsed .gal-main{margin-left:0}.gal-wrap.sb-collapsed .bm{display:flex}}
 
 </style>
 </head>
@@ -244,7 +249,7 @@ img{max-width:100%;display:block}
 <div class="gal-wrap">
 <div class="sov" id="sov" onclick="togSB()"></div>
 <aside class="gal-sb" id="galSidebar">
-  <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b></div>
+  <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b><button type="button" class="sb-collapse" onclick="toggleSbCollapse()" title="收起侧栏" data-i18n-title="collapseSb"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 17l-5-5 5-5"/><path d="M18 17l-5-5 5-5"/></svg></button></div>
   <nav class="gal-nav">
     <div class="gal-nl" data-i18n="tags">商品标签</div>
     <div class="gal-chips" id="galNav"></div>
@@ -364,6 +369,7 @@ const T = {
     badgeNew: '新品', badgeSale: '特价', badgePromo: '促销', noImg: '无图',
     tags: '商品标签', tagAll: '全部商品', l1: '一级分类', l2: '二级分类',
     all: '全部', pickL1: '请先选择左侧一级分类', noL2: '该分类无二级分类',
+    collapseSb: '收起侧栏',
     langBtn: 'PT'
   },
   pt: {
@@ -377,6 +383,7 @@ const T = {
     badgeNew: 'Novo', badgeSale: 'Oferta', badgePromo: 'Promoção', noImg: 'Sem imagem',
     tags: 'Etiquetas', tagAll: 'Todos', l1: 'Categorias', l2: 'Subcategorias',
     all: 'Todas', pickL1: 'Selecione uma categoria à esquerda', noL2: 'Sem subcategorias',
+    collapseSb: 'Recolher painel',
     langBtn: '中'
   }
 };
@@ -702,12 +709,27 @@ function selectCat(id) {
 
 // ==================== SIDEBAR 开合（与仓库端 togSB 同步） ====================
 function togSB() {
+  const w = document.querySelector('.gal-wrap');
+  // 桌面折叠态下汉堡=重新展开（与商城端一致）
+  if (w && w.classList.contains('sb-collapsed') && !window.matchMedia('(max-width:992px)').matches) {
+    w.classList.remove('sb-collapsed');
+    try { localStorage.setItem('gal-sb-collapsed', '0'); } catch (_) {}
+    return;
+  }
   document.getElementById('galSidebar').classList.toggle('open');
   document.getElementById('sov').classList.toggle('show');
 }
 function closeSB() {
   document.getElementById('galSidebar').classList.remove('open');
   document.getElementById('sov').classList.remove('show');
+}
+// 侧栏收起/展开（桌面折叠 + 状态记忆；手机端收起按钮=关闭抽屉）
+function toggleSbCollapse() {
+  const w = document.querySelector('.gal-wrap');
+  if (!w) return;
+  if (window.matchMedia('(max-width:992px)').matches) { closeSB(); return; }
+  const col = w.classList.toggle('sb-collapsed');
+  try { localStorage.setItem('gal-sb-collapsed', col ? '1' : '0'); } catch (_) {}
 }
 
 // ==================== SIZE FILTER ====================
@@ -848,6 +870,7 @@ function buildGalNav() {
 
 buildGalNav();
 applyLang();
+try { if (localStorage.getItem('gal-sb-collapsed') === '1') { const w = document.querySelector('.gal-wrap'); if (w) w.classList.add('sb-collapsed'); } } catch (_) {}
 loadData();
 </script>
 </div></div>
