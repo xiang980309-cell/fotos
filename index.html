@@ -705,6 +705,7 @@ function selectCat(id) {
   renderCatPills();
   renderCatPanels();
   applyFilters();
+  syncHist();
 }
 
 // ==================== SIDEBAR 开合（与仓库端 togSB 同步） ====================
@@ -718,10 +719,12 @@ function togSB() {
   }
   document.getElementById('galSidebar').classList.toggle('open');
   document.getElementById('sov').classList.toggle('show');
+  syncHist();
 }
 function closeSB() {
   document.getElementById('galSidebar').classList.remove('open');
   document.getElementById('sov').classList.remove('show');
+  syncHist();
 }
 // 侧栏收起/展开（桌面折叠 + 状态记忆；手机端收起按钮=关闭抽屉）
 function toggleSbCollapse() {
@@ -800,6 +803,7 @@ function openLightbox(idx) {
   lbShowImg(0);
   lb.classList.add('show');
   document.body.style.overflow = 'hidden';
+  syncHist();
 }
 
 function lbShowImg(i) {
@@ -828,7 +832,72 @@ function lbNav(dir) {
 function closeLightbox() {
   document.getElementById('lightbox').classList.remove('show');
   document.body.style.overflow = '';
+  syncHist();
 }
+
+// ==================== 滑动返回（应用内返回上一屏，不退出页面） ====================
+// 子屏状态：详情打开 / 抽屉打开 / 已下钻分类（currentCat≠all）
+function inSubState() {
+  const lb = document.getElementById('lightbox');
+  const sb = document.getElementById('galSidebar');
+  return (!!lb && lb.classList.contains('show')) || (!!sb && sb.classList.contains('open')) || (currentCat && currentCat !== 'all');
+}
+// 返回上一屏：详情→关；抽屉→关；已下钻分类→回上一级（面包屑上移）；根屏→false（放行离开）
+function appBack() {
+  const lb = document.getElementById('lightbox');
+  if (lb && lb.classList.contains('show')) { closeLightbox(); return true; }
+  const sb = document.getElementById('galSidebar');
+  if (sb && sb.classList.contains('open')) { closeSB(); return true; }
+  if (currentCat && currentCat !== 'all') {
+    const chain = catChainOf(currentCat);
+    selectCat(chain.length > 1 ? chain[chain.length - 2].id : 'all');
+    return true;
+  }
+  return false;
+}
+let _gGuarded = false, _gSkip = false, _gInPop = false, _gLast = 0;
+function guardState() {
+  if (_gGuarded || !inSubState()) return;
+  try { history.pushState({ gal: 1 }, ''); _gGuarded = true; } catch (_) {}
+}
+function unguardState() {
+  if (_gInPop || !_gGuarded) return;
+  _gGuarded = false; _gSkip = true;
+  try { history.back(); } catch (_) { _gSkip = false; }
+}
+function syncHist() {
+  if (_gInPop) return;
+  if (inSubState()) guardState(); else unguardState();
+}
+function appBackSafe() {
+  const now = Date.now();
+  if (now - _gLast < 400) return false; // 滑动可能同时触发系统返回，去抖防双跳
+  _gLast = now;
+  return appBack();
+}
+// 系统返回/侧滑返回（history 路径）→ 应用内回上一屏
+window.addEventListener('popstate', function () {
+  if (_gSkip) { _gSkip = false; return; }
+  _gGuarded = false;
+  _gInPop = true;
+  appBackSafe();
+  _gInPop = false;
+  syncHist();
+});
+// 横向滑动 = 返回上一屏（触摸滑动路径，与系统返回去抖互斥）
+let _sw = null;
+document.addEventListener('touchstart', function (e) {
+  if (!e.touches || e.touches.length !== 1) { _sw = null; return; }
+  _sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+}, { passive: true });
+document.addEventListener('touchend', function (e) {
+  if (!_sw || !e.changedTouches || !e.changedTouches.length) { _sw = null; return; }
+  const th = e.changedTouches[0];
+  const dx = th.clientX - _sw.x, dy = th.clientY - _sw.y, dt = Date.now() - _sw.t;
+  _sw = null;
+  if (dt > 800 || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  appBackSafe();
+}, { passive: true });
 
 // Keyboard nav
 document.addEventListener('keydown', function(e) {
